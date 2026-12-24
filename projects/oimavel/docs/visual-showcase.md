@@ -1,6 +1,6 @@
 # Oimavel: Product Visual Showcase
 
-> **Portfolio asset guide** | Product: **Oimavel** | Internal engineering codebase: **SpendMate**  
+> **Portfolio asset guide** | Product: **Oimavel** | Internal engineering codebase: **SpendMate**
 > Status: MVP. Screenshots supplied by the project owner; publication requires privacy review.
 
 ## 1. Purpose
@@ -21,7 +21,7 @@ The dashboard presents spending summaries, transaction metrics, date-range contr
 
 ### Expense History
 
-![Oimavel expense history on desktop](../assets/screenshots/expenses-desktop.jpg)
+![Oimavel expense history on desktop](../assets/screenshots/expense-desktop.jpg)
 
 The expense view provides a list of transactions with date-range controls. It is the visible interface for the family-scoped expense use case described in [Expense Management](expense-management.md).
 
@@ -57,13 +57,13 @@ The chat-like UI is a **demo simulation**, not an AI assistant, WhatsApp integra
 
 These screens can expand the showcase once privacy checks are complete:
 
-| Workflow | Source screenshot | Why it may be useful | Publication gate |
-| --- | --- | --- | --- |
-| Family management | `Desktop - Family Management.jpg` | Illustrates invitations and membership UI | Replace names, email addresses and member identifiers |
-| Invitation inbox | `Desktop - Inbox.jpg` | Shows invitation workflow | Confirm no personal details |
-| Account settings | `Desktop - Account Setting - 1.jpg` | Shows verification and profile UI | Redact email, phone number, account names |
-| Sign in and registration | `Desktop - sign in.jpg`, `Desktop - register.jpg` | Shows entry points | Remove account credentials and identifiers |
-| Edit expense | `Mobile - Edit Expense.jpg` | Complements CRUD workflow | Use synthetic transaction details if needed |
+| Workflow                 | Source screenshot                                 | Why it may be useful                      | Publication gate                                      |
+| ------------------------ | ------------------------------------------------- | ----------------------------------------- | ----------------------------------------------------- |
+| Family management        | `Desktop - Family Management.jpg`                 | Illustrates invitations and membership UI | Replace names, email addresses and member identifiers |
+| Invitation inbox         | `Desktop - Inbox.jpg`                             | Shows invitation workflow                 | Confirm no personal details                           |
+| Account settings         | `Desktop - Account Setting - 1.jpg`               | Shows verification and profile UI         | Redact email, phone number, account names             |
+| Sign in and registration | `Desktop - sign in.jpg`, `Desktop - register.jpg` | Shows entry points                        | Remove account credentials and identifiers            |
+| Edit expense             | `Mobile - Edit Expense.jpg`                       | Complements CRUD workflow                 | Use synthetic transaction details if needed           |
 
 ## 4. Publication Checklist
 
@@ -108,4 +108,4 @@ Do not copy unreviewed originals directly into a public commit. The six image pa
 
 ---
 
-*Evidence: screenshots and project documentation supplied by the project owner. Product capabilities beyond the visible screens are documented separately and require code-level verification.*
+_Evidence: screenshots and project documentation supplied by the project owner. Product capabilities beyond the visible screens are documented separately and require code-level verification._
