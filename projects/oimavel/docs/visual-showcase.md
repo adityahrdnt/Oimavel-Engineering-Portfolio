@@ -96,7 +96,7 @@ projects/oimavel/
       chat-demo-mobile.jpg
 ```
 
-Do not copy unreviewed originals directly into a public commit. The six image paths above are placeholders until safe assets are supplied.
+Do not copy unreviewed originals directly into a public commit. Six product screenshots are included in this portfolio. Their contents must be reviewed for privacy and accuracy before the pull request is merged.
 
 ## 6. Related Engineering Documentation
 
