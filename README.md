@@ -1,41 +1,54 @@
 # Oimavel Engineering Portfolio
 
-**Software engineering case studies from the development of Oimavel**, a family-oriented expense management MVP.
+**Engineering case studies behind Oimavel, a family expense management MVP.**
 
-This portfolio focuses on architecture, domain modeling, family-scoped access, testing, and technical trade-offs. The public product is called **Oimavel**; the original internal solution and C# namespaces retain the name **SpendMate**.
+Oimavel is the public product identity. The underlying engineering solution retains the internal name **SpendMate**. This repository is a curated technical portfolio, not a mirror of the application source.
 
-## Featured Project
+## Featured Project: Oimavel
 
-### [Oimavel: Family Expense Management Platform](projects/oimavel/README.md)
+**Family Expense Management Platform**
+`.NET 10` · `ASP.NET Core Minimal APIs` · `Vue 3` · `TypeScript` · `EF Core 10` · `PostgreSQL 17`
 
-**Stack:** .NET 10, ASP.NET Core Minimal APIs, Vue 3, TypeScript, Vite, EF Core, PostgreSQL 17.
+Oimavel supports personal and shared family workspaces, expense recording and review, date-range filters, and spending summaries. The chat-like expense entry interface is a **simulation**, not a production AI or messaging integration.
 
-Oimavel supports personal and shared family workspaces, expense CRUD, date filters, and spending summaries. Its chat-like expense entry screen is a **simulation**, not a production AI or messaging integration.
+### Product Preview
 
-**Project status:** MVP. Production rollout and operational hardening are not claimed as complete.
+![Oimavel dashboard on desktop](projects/oimavel/assets/screenshots/dashboard-desktop.jpg)
+
+_Desktop dashboard: spending overview and family activity._
+
+| Expense management                                                          | Mobile dashboard                                                              |
+| --------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| ![Expense history](projects/oimavel/assets/screenshots/expense-desktop.jpg) | ![Mobile dashboard](projects/oimavel/assets/screenshots/dashboard-mobile.jpg) |
+
+[Explore the Oimavel project](projects/oimavel/README.md) · [View the visual showcase](projects/oimavel/docs/visual-showcase.md)
+
+## Engineering Highlights
+
+- **Modular monolith:** Separate API, Application, Domain, and Infrastructure projects.
+- **Domain modeling:** Validation of expense amounts, categories, descriptions, and dates.
+- **Family-scoped access:** Membership checks before expense operations and family-filtered repository queries.
+- **Request protection:** Cookie authentication, antiforgery validation, and configured authentication rate-limit policies.
+- **Quality engineering:** Unit, integration, frontend, and browser E2E test suites documented in the source project. Independent execution results are not claimed here.
 
 ## Engineering Case Studies
 
-| Topic                                           | Documentation                                                                 |
-| ----------------------------------------------- | ----------------------------------------------------------------------------- |
-| Architecture and dependency boundaries          | [System Architecture](projects/oimavel/docs/system-architecture.md)           |
-| Domain rules and family-scoped expense access   | [Expense Management](projects/oimavel/docs/expense-management.md)             |
-| Cookie authentication and request protections   | [Authentication & Security](projects/oimavel/docs/authentication-security.md) |
-| Unit, integration and E2E testing approach      | [Testing Strategy](projects/oimavel/docs/testing-strategy.md)                 |
-| Decisions, constraints and trade-offs           | [Engineering Decisions](projects/oimavel/docs/engineering-decisions.md)       |
-| Product screens and asset publication checklist | [Visual Showcase](projects/oimavel/docs/visual-showcase.md)                   |
-| Selected, annotated source excerpts             | [Public Code Examples](projects/oimavel/docs/public-code-examples.md)         |
+| Focus                               | Documentation                                                                 |
+| ----------------------------------- | ----------------------------------------------------------------------------- |
+| System design and dependencies      | [System Architecture](projects/oimavel/docs/system-architecture.md)           |
+| Business rules and family isolation | [Expense Management](projects/oimavel/docs/expense-management.md)             |
+| Sessions and request security       | [Authentication & Security](projects/oimavel/docs/authentication-security.md) |
+| Test layers and quality gates       | [Testing Strategy](projects/oimavel/docs/testing-strategy.md)                 |
+| Design rationale and limitations    | [Engineering Decisions](projects/oimavel/docs/engineering-decisions.md)       |
+| Desktop and mobile workflows        | [Visual Showcase](projects/oimavel/docs/visual-showcase.md)                   |
+| Annotated implementation excerpts   | [Public Code Examples](projects/oimavel/docs/public-code-examples.md)         |
 
-## Evidence and Scope
+## Project Status and Evidence
 
-These case studies are based on selected source files, project configuration, repository structure, README and screenshots reviewed during preparation. **A complete repository audit, independent test execution, production verification and security assessment have not been performed.** Source excerpts are illustrative and are not presented as a runnable open-source distribution.
+**MVP.** Production deployment and operational hardening are not claimed as complete. Case studies are based on selected source excerpts, project configuration, the source README, and screenshots. No independent full-repository audit, successful test run, or production security certification is claimed.
 
-Product screenshots are included in the visual showcase. All screenshots should be reviewed for personal information before publication. Please do not treat this repository as the full Oimavel application source.
+The images are product demonstrations supplied for the portfolio. Source-code examples are excerpts, not a standalone runnable application; licensing of any additional public source remains subject to review.
 
 ## Author
 
 **Aditya Herdianto**
-
----
-
-_Engineering documentation for portfolio purposes. Public licensing of selected code samples is pending review._
