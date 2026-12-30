@@ -23,13 +23,47 @@ _Desktop dashboard: spending overview and family activity._
 
 [Explore the Oimavel project](projects/oimavel/README.md) · [View the visual showcase](projects/oimavel/docs/visual-showcase.md)
 
+## Verified Engineering Results
+
+Oimavel is supported by automated verification across
+backend, frontend, and browser-based workflows.
+
+| Engineering Area          | Local Verification Result |
+| ------------------------- | ------------------------- |
+| Backend                   | 395 tests passed          |
+| Frontend                  | 161 tests passed          |
+| Browser E2E               | 48 tests passed           |
+| Chromium                  | 16 tests passed           |
+| Firefox                   | 16 tests passed           |
+| WebKit                    | 16 tests passed           |
+| CI Scope Classifier       | 12 tests passed           |
+| Frontend Production Build | Passed                    |
+
+### Security Verification
+
+The latest local dependency security review reported:
+
+- **0 Critical vulnerabilities**
+- **0 High vulnerabilities**
+- **0 production dependency vulnerabilities**
+- **5 remaining Moderate development dependency findings**
+
+The remaining findings are documented rather than
+presented as fully remediated.
+
+These results represent local verification.
+Production deployment and operational readiness
+require separate validation.
+
+[Explore Engineering Evidence](projects/oimavel/docs/engineering-evidence.md)
+
 ## Engineering Highlights
 
 - **Modular monolith:** Separate API, Application, Domain, and Infrastructure projects.
 - **Domain modeling:** Validation of expense amounts, categories, descriptions, and dates.
 - **Family-scoped access:** Membership checks before expense operations and family-filtered repository queries.
 - **Request protection:** Cookie authentication, antiforgery validation, and configured authentication rate-limit policies.
-- **Quality engineering:** Unit, integration, frontend, and browser E2E test suites documented in the source project. Independent execution results are not claimed here.
+- **Quality engineering:** Executed backend, frontend, and cross-browser E2E test suites, with local verification results documented in the Engineering Evidence register.
 
 ## Engineering Case Studies
 
@@ -45,7 +79,13 @@ _Desktop dashboard: spending overview and family activity._
 
 ## Project Status and Evidence
 
-**MVP.** Production deployment and operational hardening are not claimed as complete. Case studies are based on selected source excerpts, project configuration, the source README, and screenshots. No independent full-repository audit, successful test run, or production security certification is claimed.
+**MVP.** Local verification results are documented in the
+[Engineering Evidence](projects/oimavel/docs/engineering-evidence.md)
+register.
+
+Production deployment, operational readiness,
+coverage percentages, and GitHub Actions execution
+are not independently verified in this portfolio.
 
 The images are product demonstrations supplied for the portfolio. Source-code examples are excerpts, not a standalone runnable application; licensing of any additional public source remains subject to review.
 

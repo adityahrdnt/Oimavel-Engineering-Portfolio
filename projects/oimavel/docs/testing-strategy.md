@@ -2,7 +2,12 @@
 
 > Engineering portfolio case study | Public product: **Oimavel** | Internal solution: **SpendMate**
 >
-> **Evidence status:** Test files and configurations were identified from the supplied repository tree and README. `ExpenseTests.cs` and `ExpenseServiceTests.cs` were reviewed directly. Test execution, coverage, and CI results have not been independently verified.
+> **Evidence status:** Backend, frontend, and cross-browser
+> E2E tests have been executed locally with passing results.
+> Source-level reviews support the documented test design.
+> Exact tested source revisions, GitHub Actions run results,
+> coverage percentages, and production readiness require
+> separate verification.
 
 ## 1. Quality Objectives
 
@@ -12,14 +17,36 @@ Rather than treating all tests as equivalent, the project separates fast busines
 
 ## 2. Test Layers
 
-| Layer | Technologies identified | Representative scope | Evidence status |
-| --- | --- | --- | --- |
-| Domain unit | xUnit | `Expense` invariants | Test code reviewed |
-| Application unit | xUnit, Moq | `ExpenseService` and membership checks | Test code reviewed |
-| API integration | ASP.NET Core integration testing, Testcontainers for PostgreSQL | Authentication, expense and family endpoints | README and filenames only |
-| Frontend unit/component | Vitest | Composables, API clients, views | README and filenames only |
-| Browser E2E | Playwright | Registration, sessions, expenses, invitations, family switching | Filenames and workflow config only |
-| CI | GitHub Actions | `ci.yml`, `playwright-e2e.yml` | Workflow presence confirmed, execution not reviewed |
+| Layer                   | Technologies                            | Representative scope                                            | Evidence status                                         |
+| ----------------------- | --------------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------- |
+| Domain unit             | xUnit                                   | Expense invariants                                              | Source reviewed; included in backend test suite         |
+| Application unit        | xUnit, Moq                              | ExpenseService and membership checks                            | Source reviewed; included in backend test suite         |
+| API integration         | ASP.NET Core, PostgreSQL Testcontainers | Authentication, expenses, family endpoints                      | Backend suite executed; scenario-level evidence pending |
+| Frontend unit/component | Vitest                                  | Composables, API clients, views                                 | Locally verified: 161 passed                            |
+| Browser E2E             | Playwright                              | Registration, sessions, expenses, invitations, family switching | Locally verified: 48 passed                             |
+| CI                      | GitHub Actions                          | CI and Playwright workflows                                     | Workflow reviewed; run-specific verification pending    |
+
+### Local Verification Summary
+
+The following results were recorded from local
+execution against the private SpendMate repository.
+
+| Verification               | Result              |
+| -------------------------- | ------------------- |
+| Backend automated tests    | 395 passed          |
+| Frontend automated tests   | 161 passed          |
+| Frontend production build  | Passed              |
+| CI change-scope classifier | 12 passed           |
+| Playwright Chromium        | 16 passed           |
+| Playwright Firefox         | 16 passed           |
+| Playwright WebKit          | 16 passed           |
+| Playwright total           | 48 passed, 0 failed |
+
+These results were supplied by the project owner.
+
+See the [Engineering Evidence Register](engineering-evidence.md)
+for source revision references, verification provenance,
+and remaining limitations.
 
 ## 3. Domain-Level Evidence
 
@@ -67,7 +94,48 @@ The precise current implementation and results of these tests remain unverified 
 
 The frontend tree includes tests for dashboard metrics, expenses, families, invitations, API client behavior and account settings. The Playwright directory lists registration, session, expense lifecycle, date-range, invitation, membership, management and switching scenarios.
 
-The existence of these files is useful portfolio evidence of test organization. Screenshots of successful test reports or CI runs should only be included after verifying the actual run and removing private data.
+### Cross-Browser E2E Verification
+
+The Playwright suite was executed locally across
+three browser engines:
+
+- Chromium
+- Firefox
+- WebKit
+
+The final run completed with 48 passing tests
+and no failures.
+
+The E2E scenarios cover registration,
+authentication sessions, expense lifecycle,
+date-range filtering, family invitations,
+membership management, and workspace switching.
+
+### Security Compatibility Finding
+
+WebKit initially exposed authentication failures
+related to Secure antiforgery cookies and an
+HTTP-based E2E frontend.
+
+The E2E frontend was migrated to HTTPS while
+preserving existing CSRF protections.
+
+Generated invitation links were also aligned
+with the HTTPS frontend origin.
+
+The final cross-browser verification passed.
+
+For the investigation and implementation references,
+see [Engineering Evidence](engineering-evidence.md).
+
+### Evidence Limitations
+
+Local test results do not establish production
+readiness or independently verify GitHub Actions
+execution.
+
+Coverage percentages are not reported because
+a measured coverage report has not been provided.
 
 ## 7. Reproduction Commands
 
@@ -91,22 +159,33 @@ Integration tests require a working Docker-compatible runtime according to the R
 
 ## 8. Quality Gates for a Public Engineering Portfolio
 
-Before presenting testing as verified evidence:
-
-- [ ] Record the exact commit and environment used for a test run.
-- [ ] Run backend unit and integration tests and retain results.
-- [ ] Run frontend tests and build.
-- [ ] Run Playwright E2E against an isolated test database.
-- [ ] Verify CI workflow outcomes and link only public-safe evidence.
-- [ ] Report measured coverage only if a coverage report was actually generated.
-- [ ] Redact tokens, email addresses and test account details from screenshots and logs.
+- [x] Execute backend automated tests locally.
+- [x] Execute frontend automated tests locally.
+- [x] Complete frontend production build.
+- [x] Execute Playwright E2E across three browser engines.
+- [x] Record local verification results.
+- [ ] Confirm exact tested source revisions.
+- [ ] Capture public-safe CI execution evidence.
+- [ ] Verify individual high-risk integration scenarios.
+- [ ] Generate measured coverage reports if required.
+- [ ] Complete final evidence redaction and privacy review.
 
 ## 9. Trade-offs and Next Improvements
 
 Mocks keep application tests fast but do not prove EF Core behavior. Testcontainers provide database realism but add Docker setup and runtime cost. Browser E2E tests cover user journeys but can be slower and more environment-sensitive. Each layer answers a different question; none replaces the others.
 
-Priority follow-ups are expanded update validation tests, PostgreSQL-backed family isolation tests, and a verified CI evidence trail.
+Priority follow-ups include expanded negative
+validation tests for expense updates, explicit
+PostgreSQL-backed cross-family isolation evidence,
+commit-specific verification records, and
+GitHub Actions execution evidence.
+
+The cross-browser E2E environment now uses HTTPS
+to preserve Secure cookie and CSRF behavior.
 
 ---
 
-*Source basis: supplied SpendMate README, repository tree, `ExpenseTests.cs`, and `ExpenseServiceTests.cs`. No tests were executed as part of this documentation review.*
+_Evidence basis: reviewed SpendMate source artifacts,
+project documentation, and local execution summaries
+supplied by the project owner. Local test results are
+not presented as independent CI or production certification._
