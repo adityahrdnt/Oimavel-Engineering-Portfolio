@@ -1,7 +1,9 @@
 # Oimavel
 
-**Family Expense Management Platform**  
-**Status:** MVP  
+**Family Expense Management Platform**
+
+**Status:** MVP
+
 **Internal engineering project:** SpendMate
 
 ## Overview
@@ -22,15 +24,68 @@ These features are described in the original project README. The reviewed source
 
 ## Technology and Architecture
 
-| Area | Implementation |
-| --- | --- |
-| Frontend | Vue 3, TypeScript, Vite |
-| Backend | .NET 10, ASP.NET Core Minimal APIs |
-| Data | PostgreSQL 17, EF Core 10 |
-| Structure | Modular monolith with API, Application, Domain and Infrastructure projects |
-| Testing | xUnit, Moq, Testcontainers, Vitest and Playwright (as documented in the original project) |
+| Area      | Implementation                                                                            |
+| --------- | ----------------------------------------------------------------------------------------- |
+| Frontend  | Vue 3, TypeScript, Vite                                                                   |
+| Backend   | .NET 10, ASP.NET Core Minimal APIs                                                        |
+| Data      | PostgreSQL 17, EF Core 10                                                                 |
+| Structure | Modular monolith with API, Application, Domain and Infrastructure projects                |
+| Testing   | xUnit, Moq, Testcontainers, Vitest and Playwright (as documented in the original project) |
 
 The backend's project references keep Application independent of Infrastructure. Expense operations check family membership before repository access; the EF Core repository additionally scopes lookups by family ID.
+
+## Engineering Challenges & Solutions
+
+### Secure Cross-Browser Authentication
+
+During Playwright testing, WebKit exposed a
+compatibility issue involving secure CSRF cookies
+and an HTTP-based E2E frontend.
+
+The E2E environment was updated to HTTPS while
+preserving antiforgery validation and secure cookie
+protections.
+
+Generated invitation links were also aligned
+with the HTTPS frontend origin.
+
+**Result:** 48 Playwright E2E tests passed across
+Chromium, Firefox, and WebKit.
+
+### Family-Scoped Data Isolation
+
+Expense operations enforce family membership checks
+before accessing family-specific records.
+
+Repository queries additionally scope relevant
+expense lookups by family identifier.
+
+This design helps prevent accidental access to
+financial records belonging to another family.
+
+### Dependency Security Remediation
+
+Frontend dependencies were reviewed and updated
+to address higher-severity vulnerability findings.
+
+The resulting local audit reported no Critical
+or High findings and no production dependency
+vulnerabilities.
+
+Five Moderate development dependency findings
+remain documented for follow-up.
+
+### Automated Quality Verification
+
+The project was validated using:
+
+- Backend automated tests
+- Frontend Vitest tests
+- Playwright cross-browser E2E tests
+- Frontend production build
+- CI change-scope classifier tests
+
+[Review Engineering Evidence](docs/engineering-evidence.md)
 
 ## Engineering Documentation
 
@@ -41,14 +96,19 @@ The backend's project references keep Application independent of Infrastructure.
 5. [Engineering Decisions & Trade-offs](docs/engineering-decisions.md)
 6. [Visual Showcase](docs/visual-showcase.md)
 7. [Selected Public Code Examples](docs/public-code-examples.md)
+8. [Engineering Evidence & Verification](docs/engineering-evidence.md)
 
 ## Known Limits
 
 - The application remains an MVP; production readiness is not independently verified.
 - The phone OTP production provider was not observed as operational in the reviewed startup configuration.
 - The chat demo is simulated.
-- Tests and CI were identified and partly reviewed, but no test run or coverage result was independently verified for this portfolio.
-- Screenshots must be redacted and added before visual gallery image links will render.
+- Backend, frontend, and cross-browser E2E tests
+  have been executed locally with passing results.
+- Coverage percentages and production deployment
+  have not been independently verified.
+- GitHub Actions execution requires separate
+  run-specific evidence.
 - Code excerpts are not a standalone compilable project; full source publication awaits security and licensing review.
 
 ## Publication Model
